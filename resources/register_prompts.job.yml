@@ -1,0 +1,25 @@
+# Standalone Prompt Registry step for an earlier campaign (same notebook as the campaign job's `register` task).
+# Run: databricks bundle run register_prompts -t dev --params campaign_id=<job run id of the campaign>
+resources:
+  jobs:
+    register_prompts:
+      name: register_prompts
+      description: Register a campaign's prompts (labels, Train and Validation scores) in the MLflow Prompt Registry.
+      max_concurrent_runs: 1
+      parameters:
+        - {name: campaign_id, default: ""}
+        - {name: include_run0, default: "true"}
+        - {name: prompt_name, default: "${var.prompt_name}"}
+        - {name: dry_run, default: "false"}
+      tasks:
+        - task_key: register
+          notebook_task:
+            notebook_path: ../notebooks/08_register_prompts.py
+          environment_key: default
+          max_retries: 0
+          disable_auto_optimization: true
+          timeout_seconds: 3600
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "4"

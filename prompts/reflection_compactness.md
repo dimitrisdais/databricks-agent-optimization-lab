@@ -1,0 +1,1 @@
+Prefer replacing, merging or removing redundant rules over appending new material. Preserve the essential financial reasoning checks. Aim for roughly 3,000 to 4,000 characters for the complete instruction when feasible, and do not repeat the same advice in several places. Keep the instruction complete; do not explain your edits.

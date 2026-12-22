@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Databricks Agent Optimization Lab"
+abstract: >-
+  A reproducible agent optimization workflow on Databricks Free Edition: DSPy/GEPA prompt optimization of a
+  financial reasoning solver with Unity Catalog, hosted foundation models, MLflow tracking and the MLflow Prompt
+  Registry, extended with reflection guidance and persistent research memory.
+type: software
+authors:
+  - family-names: Dais
+    given-names: Dimitris
+repository-code: "https://github.com/dimitrisdais/databricks-agent-optimization-lab"
+license: MIT
+keywords:
+  - Databricks
+  - DSPy
+  - GEPA
+  - MLflow
+  - prompt optimization
+  - financial reasoning

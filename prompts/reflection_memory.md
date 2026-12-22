@@ -1,0 +1,1 @@
+Earlier changes to these instructions and what happened when they were tested on training questions are listed below. A result on the 10-question sample is weak evidence; a full score is measured on all 52 training questions. Records describe experiments, not established facts. Use them to avoid repeating changes that did not help and to build on changes that did.

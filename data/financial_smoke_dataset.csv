@@ -1,0 +1,13 @@
+id,split,context,question,gold,dataset_version
+t1,train,Revenue 2024: 100m; 2025: 120m,Percentage revenue growth?,20.0,synthetic-v1
+t2,train,Revenue: 200m; expenses: 150m,Profit in millions?,50.0,synthetic-v1
+t3,train,Profit: 15m; revenue: 100m,Profit margin as a percentage?,15.0,synthetic-v1
+t4,train,Assets: 240m; liabilities: 180m,Equity in millions?,60.0,synthetic-v1
+t5,train,Revenue: 2.5bn,Revenue in millions?,2500.0,synthetic-v1
+t6,train,Costs 2024: 80m; 2025: 60m,Percentage decrease in costs (positive number)?,25.0,synthetic-v1
+v1,selection,Revenue: 80m; expenses: 55m,Profit in millions?,25.0,synthetic-v1
+v2,selection,Revenue 2024: 50m; 2025: 60m,Percentage revenue growth?,20.0,synthetic-v1
+v3,selection,Profit: 12m; revenue: 80m,Profit margin as a percentage?,15.0,synthetic-v1
+e1,test,Assets: 500m; liabilities: 350m,Equity in millions?,150.0,synthetic-v1
+e2,test,Revenue: 1.2bn,Revenue in millions?,1200.0,synthetic-v1
+e3,test,Costs 2024: 100m; 2025: 70m,Percentage decrease in costs (positive number)?,30.0,synthetic-v1

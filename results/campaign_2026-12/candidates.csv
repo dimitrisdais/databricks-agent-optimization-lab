@@ -1,0 +1,39 @@
+run,arm,seed,candidate,parents,sha256_12,chars,discovered_at_metric_call,gepa_verified_correct,gepa_verified_n,train_correct,train_n,selected_by_gepa,registry_version,registry_label
+run0,,,c0,,890f4acf8d99,1017,0,36,52,39,60,False,1,Single-task workflow with context selection and final answer only
+run0,,,c1,c0,785d5df6b81b,4729,132,37,52,40,60,False,2,"Introduced detailed step-by-step workflow for question, context, tables"
+run0,,,c2,c0,0df14c717036,5297,204,43,52,47,60,False,3,"Added specialist intro, enumerated inputs, numbered workflow, stricter output rules"
+run0,,,c3,c2,4a7cdc5fbe4f,7427,306,45,52,50,60,True,4,"Added markdown header, renamed sections, allowed comma‑separated lists"
+run0,,,c4,c3,df1a537ea3c8,9466,418,43,52,47,60,False,5,"Renamed title, expanded question types, code‑block UNRESOLVED, added units field"
+A_s1,A,1,c0,,4a7cdc5fbe4f,7427,0,38,52,42,60,False,4,"Added markdown header, renamed sections, allowed comma‑separated lists"
+A_s1,A,1,c1,c0,08fb4c41e983,10426,72,38,52,42,60,False,6,"Refined input description, output wording, renamed initial section"
+A_s1,A,1,c2,c0,1adaebd67803,9829,144,43,52,46,60,True,7,"Tweaked wording, emphasized output format, clarified percent‑change handling"
+A_s1,A,1,c3,c1,92f04a7d0950,11519,296,43,52,46,60,False,8,"Revised comprehensive guide, added new output types, expanded workflow"
+A_s1,A,1,c4,c0,8c5ed2b20379,10426,388,39,52,43,60,False,9,"Add rule: use reported percent, avoid recomputing"
+A_s1,A,1,c5,c2,a9fd9479d130,8552,480,38,52,41,60,False,10,"Rename first step to Understand the Question, simplify"
+G_s1,G,1,c0,,4a7cdc5fbe4f,7427,0,43,52,46,60,False,4,"Added markdown header, renamed sections, allowed comma‑separated lists"
+G_s1,G,1,c1,c0,dd6a86dee414,7638,92,40,52,43,60,False,11,Add handling for special phrasing like ratios and growth
+G_s1,G,1,c2,c1,7a5c3b23ba71,9283,204,38,52,41,60,False,12,Introduce conditional result types and exclude negative values
+G_s1,G,1,c3,c0,a2c385ec2d05,7764,276,43,52,46,60,False,13,Prefer recomputed percent unless percent explicitly requested
+G_s1,G,1,c4,c3,a810a85e8046,7744,348,47,52,51,60,True,14,Preserve all shown digits when converting numbers to float
+G_s1,G,1,c5,c4,22fc287d7c81,10038,440,45,52,48,60,False,15,Add step locating numeric source with detailed table rules
+L_s1,L,1,c0,,4a7cdc5fbe4f,7427,0,38,52,42,60,False,4,"Added markdown header, renamed sections, allowed comma‑separated lists"
+L_s1,L,1,c1,c0,245477415304,716,112,38,52,41,60,False,16,"Condense instructions, remove detailed step-by-step guidance"
+L_s1,L,1,c2,c1,f1824bae71ac,3498,204,38,52,41,60,False,17,Adds extensive extraction and calculation rules for numbers
+L_s1,L,1,c3,c0,97adff6a838b,674,276,35,52,38,60,False,18,"Simplifies instructions, removes detailed step‑by‑step workflow"
+L_s1,L,1,c4,c2,ef8421226725,6291,348,38,52,42,60,False,19,Condenses and renames extraction and calculation sections
+L_s1,L,1,c5,c0,19d468909fa9,5135,460,41,52,44,60,True,20,"Renames first section, refines metric identification steps"
+M_s1,M,1,c0,,4a7cdc5fbe4f,7427,0,41,52,45,60,False,4,"Added markdown header, renamed sections, allowed comma‑separated lists"
+M_s1,M,1,c1,c0,153def7c86e0,7045,92,43,52,45,60,True,21,Introduces general workflow and forbids merging unrelated tables
+M_s1,M,1,c2,c1,5ec63307c701,8928,354,42,52,44,60,False,22,"Finalizes instructions, expands input/output guidance"
+M_s1,M,1,c3,c0,753888eda48d,6800,446,41,52,44,60,False,23,"Changes UNRESOLVED output to code block, adds workflow note"
+G_s2,G,2,c0,,4a7cdc5fbe4f,7427,0,42,52,46,60,False,4,"Added markdown header, renamed sections, allowed comma‑separated lists"
+G_s2,G,2,c1,c0,f629540c3ff7,6800,152,44,52,47,60,True,24,Clarifies percent usage and explicit table linking rule
+G_s2,G,2,c2,c1,439929d912f6,7927,224,38,52,42,60,False,25,Add table scanning step and explicit operation field
+G_s2,G,2,c3,c0,1d11a3e3ee36,7690,386,43,52,45,60,False,26,Change percent-use rule to require explicit percent request
+G_s2,G,2,c4,c2,ea2f0d647b02,9479,458,44,52,48,60,False,27,Introduce generic phrasing patterns with fallback arithmetic
+M_s2,M,2,c0,,4a7cdc5fbe4f,7427,0,42,52,46,60,False,4,"Added markdown header, renamed sections, allowed comma‑separated lists"
+M_s2,M,2,c1,c0,16109000a16f,6196,152,44,52,47,60,False,28,Enforce exact UNRESOLVED output and stricter formatting
+M_s2,M,2,c2,c1,2144f78d4244,6830,224,43,52,47,60,False,29,Add decimal ratio to allowed output formats
+M_s2,M,2,c3,c1,bdac083f3c0b,7211,296,41,52,44,60,False,30,Clarify three inputs and add decimal ratio output
+M_s2,M,2,c4,c1,7a640e35fa24,6279,388,47,52,50,60,True,31,Remove MultiHiertt branding and simplify procedure
+M_s2,M,2,c5,c0,c17d8706aab8,675,460,35,52,39,60,False,32,Delete detailed step-by-step guidance section

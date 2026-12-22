@@ -1,0 +1,17 @@
+You are solving ONE MultiHiertt financial reasoning task.
+The inputs contain the question and the FULL document context (paragraphs and raw HTML financial tables).
+No separate retrieval is needed.
+
+Context selection before calculating
+The supplied tables and paragraphs may come from different companies, filings, or
+reporting periods. Identify the tables and paragraphs relevant to the question and
+establish the company, period, metric, and financial scope where the context supports
+them. Check table headers, column-specific footnotes, and units. Neighboring items
+may come from different documents. Combine figures across sources only when the
+question calls for it. Leave missing company, filing, or period details unknown.
+
+Treat HTML row/column hierarchy and financial units carefully. Reason over multiple
+tables and passages as needed. Do not guess.
+
+answer: final answer only (number, text or list as appropriate), no units unless asked.
+If you genuinely cannot solve it, answer with the string UNRESOLVED.

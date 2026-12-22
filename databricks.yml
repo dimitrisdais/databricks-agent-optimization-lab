@@ -1,0 +1,60 @@
+# Declarative Automation Bundle for databricks_agent_optimisation_lab.
+# Deployment only: where files sync to and (later) job definitions.
+# Project settings (catalog, schema, endpoints, budgets) live in config/lab.yml.
+# Docs: https://docs.databricks.com/dev-tools/bundles/index.html
+bundle:
+  name: databricks_agent_optimisation_lab
+  uuid: 75686da3-3838-4db9-a956-7f71e8e99003
+
+include:
+  - resources/*.yml
+
+sync:
+  exclude:
+    - .vscode/**
+  include:
+    - config/lab.local.yml   # personal overrides: gitignored, but needed by the notebooks
+
+variables:
+  # Campaign test sizes (resources/campaign.job.yml). Empty = full run; the test target sets small values.
+  campaign_limit:
+    description: Train questions per group for each campaign arm (empty = all)
+    default: ""
+  campaign_budget:
+    description: GEPA max_metric_calls per arm (empty = config value)
+    default: ""
+  campaign_eval_limit:
+    description: Validation questions per review status (empty = all)
+    default: ""
+  prompt_name:
+    description: Prompt Registry name in the project schema (empty = campaign.prompt_name in config/lab.yml)
+    default: ""
+
+targets:
+  # Separate copy for tests and daytime work: own workspace folder, own jobs and MLflow experiment, small campaign
+  # sizes. Deploying here never changes the code a running dev campaign reads.
+  test:
+    mode: development
+    presets:
+      name_prefix: "[test ${workspace.current_user.short_name}] "
+    workspace:
+      profile: DEFAULT
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/test
+      file_path: /Workspace/Users/${workspace.current_user.userName}/databricks-agent-optimisation-lab-test
+    variables:
+      campaign_limit: "10"
+      campaign_budget: "60"
+      campaign_eval_limit: "2"
+      prompt_name: mh_solver_test   # test runs never write to the real registered prompt
+
+  dev:
+    # Development mode: deployed jobs are prefixed '[dev <user>]', schedules paused.
+    mode: development
+    default: true
+    workspace:
+      # Host comes from this Databricks CLI profile (~/.databrickscfg). Change if yours differs.
+      profile: DEFAULT
+      # Bundle bookkeeping (deployment state, build artifacts) in a hidden folder...
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
+      # ...and the synced source directly in a clean project folder.
+      file_path: /Workspace/Users/${workspace.current_user.userName}/databricks-agent-optimisation-lab

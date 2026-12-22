@@ -1,0 +1,382 @@
+{
+  "exported_utc": "2026-12-22T12:34:52+00:00",
+  "campaign_id": "879461109048531",
+  "dataset": {
+    "hf_repo": "dimitrisdais/multihiertt-reviewed-subset",
+    "hf_revision": "02372508927efa95d15e8dd21f60f4d86563b468",
+    "version": "reviewed-v1",
+    "files": {
+      "train": "a9aebde9a005e59275a47252ec93e782ccae07f9a4daf4f1c2ca4dd6b0294423",
+      "validation": "ab047c023cf5e7a1bd0fb0fbe664de4e6ee6fcd565884329c2b1905bec4f5a15"
+    }
+  },
+  "scoring_policy": "scoring-v1",
+  "solver_endpoint": "databricks-gpt-oss-120b",
+  "reflection_endpoint": "databricks-gpt-oss-120b",
+  "solver_max_tokens": "8192",
+  "temperature": 0.0,
+  "packages": {
+    "databricks-sdk": "0.49.0",
+    "dspy": "3.0.4",
+    "gepa": "0.0.17",
+    "litellm": "1.114.2",
+    "mlflow": "3.19.0",
+    "python": "3.12.3"
+  },
+  "start": {
+    "start_run_id": "d06cfb5e1aa3410d9a48cc9a4abbda45",
+    "start_train_table_run_id": "4d8b65cf5e9149778514ac37276fb740",
+    "start_candidate": 3,
+    "start_sha256": "4a7cdc5fbe4feb508afc3a870e562d5fae5e66a6c976f83cc9dbc477c63af018",
+    "run0_params": {
+      "max_metric_calls": "500",
+      "reflection_minibatch_size": "10",
+      "gepa_seed": "0",
+      "solver_endpoint": "databricks-gpt-oss-120b",
+      "reflection_endpoint": "databricks-gpt-oss-120b"
+    },
+    "run0_reflection_max_tokens": 8192
+  },
+  "campaign_settings": {
+    "reflection_max_tokens": 16384,
+    "min_proposal_chars": 200,
+    "memory_max_records": 10,
+    "arms": {
+      "A": {
+        "generalisation": false,
+        "compactness": false,
+        "memory": false
+      },
+      "G": {
+        "generalisation": true,
+        "compactness": false,
+        "memory": false
+      },
+      "L": {
+        "generalisation": true,
+        "compactness": true,
+        "memory": false
+      },
+      "M": {
+        "generalisation": true,
+        "compactness": false,
+        "memory": true
+      }
+    }
+  },
+  "runs": [
+    {
+      "label": "879461109048531-prepare",
+      "mlflow_run_id": "4c1a8dcbe28248e796e276cf95083823",
+      "start_utc": "2026-12-21T22:55:36+00:00",
+      "end_utc": "2026-12-21T22:55:46+00:00",
+      "params": {},
+      "metrics": {
+        "memory_calls": 2.0
+      },
+      "model_calls": null,
+      "failed_calls": 0
+    },
+    {
+      "label": "A_s1",
+      "mlflow_run_id": "493393b9eb0e4d22b469ad3d4c011514",
+      "start_utc": "2026-12-21T22:58:23+00:00",
+      "end_utc": "2026-12-22T00:02:32+00:00",
+      "params": {
+        "arm": "A",
+        "seed": "1",
+        "generalisation": "False",
+        "compactness": "False",
+        "memory": "False",
+        "max_metric_calls": "500",
+        "reflection_max_tokens": "16384",
+        "reflection_minibatch_size": "10",
+        "template_sha256": "7949f860c308b9d99a2091d2cadc2c18824f684ca373260d285eecd3f3e63336"
+      },
+      "metrics": {
+        "total_metric_calls": 532.0,
+        "n_candidates": 6.0,
+        "n_proposals": 11.0,
+        "n_accepted": 5.0,
+        "n_rejected_sample": 6.0,
+        "n_proposal_failed": 0.0,
+        "reflection_calls": 11.0,
+        "reflection_truncated": 0.0,
+        "solver_calls": 580.0,
+        "solver_truncated": 0.0,
+        "solver_prompt_tokens": 4163666.0,
+        "solver_completion_tokens": 528564.0,
+        "reflection_prompt_tokens": 546954.0,
+        "reflection_completion_tokens": 38228.0,
+        "memory_calls": 0.0,
+        "gepa_minutes": 58.458074891866666
+      },
+      "model_calls": {
+        "databricks/databricks-gpt-oss-120b": {
+          "calls": 543,
+          "retries": {},
+          "wait_seconds": 0.0,
+          "failures": 0
+        }
+      },
+      "failed_calls": 0
+    },
+    {
+      "label": "G_s1",
+      "mlflow_run_id": "f197fc14bc99453da4fd2978343c924d",
+      "start_utc": "2026-12-22T00:05:17+00:00",
+      "end_utc": "2026-12-22T01:20:23+00:00",
+      "params": {
+        "arm": "G",
+        "seed": "1",
+        "generalisation": "True",
+        "compactness": "False",
+        "memory": "False",
+        "max_metric_calls": "500",
+        "reflection_max_tokens": "16384",
+        "reflection_minibatch_size": "10",
+        "template_sha256": "c2b0b7278abab88b9235b054a33915f83e43067839fdd178b0500ea8c2e89494"
+      },
+      "metrics": {
+        "total_metric_calls": 512.0,
+        "n_candidates": 6.0,
+        "n_proposals": 10.0,
+        "n_accepted": 5.0,
+        "n_rejected_sample": 5.0,
+        "n_proposal_failed": 0.0,
+        "reflection_calls": 10.0,
+        "reflection_truncated": 0.0,
+        "solver_calls": 560.0,
+        "solver_truncated": 1.0,
+        "solver_prompt_tokens": 3846636.0,
+        "solver_completion_tokens": 626355.0,
+        "reflection_prompt_tokens": 497617.0,
+        "reflection_completion_tokens": 32526.0,
+        "memory_calls": 0.0,
+        "gepa_minutes": 59.634192075666654
+      },
+      "model_calls": {
+        "databricks/databricks-gpt-oss-120b": {
+          "calls": 540,
+          "retries": {
+            "RateLimitError": 18
+          },
+          "wait_seconds": 285.0,
+          "failures": 0
+        }
+      },
+      "failed_calls": 0
+    },
+    {
+      "label": "L_s1",
+      "mlflow_run_id": "b0929c2cbb374937ba421ab8b57b3393",
+      "start_utc": "2026-12-22T01:23:05+00:00",
+      "end_utc": "2026-12-22T02:13:39+00:00",
+      "params": {
+        "arm": "L",
+        "seed": "1",
+        "generalisation": "True",
+        "compactness": "True",
+        "memory": "False",
+        "max_metric_calls": "500",
+        "reflection_max_tokens": "16384",
+        "reflection_minibatch_size": "10",
+        "template_sha256": "6211c4350fa3694448d9f3b6f6072e625d2b9d4776d2139ed17ff35999b317b4"
+      },
+      "metrics": {
+        "total_metric_calls": 512.0,
+        "n_candidates": 6.0,
+        "n_proposals": 10.0,
+        "n_accepted": 5.0,
+        "n_rejected_sample": 5.0,
+        "n_proposal_failed": 0.0,
+        "reflection_calls": 10.0,
+        "reflection_truncated": 0.0,
+        "solver_calls": 560.0,
+        "solver_truncated": 0.0,
+        "solver_prompt_tokens": 3281484.0,
+        "solver_completion_tokens": 458303.0,
+        "reflection_prompt_tokens": 493023.0,
+        "reflection_completion_tokens": 20721.0,
+        "memory_calls": 0.0,
+        "gepa_minutes": 45.159005817449994
+      },
+      "model_calls": {
+        "databricks/databricks-gpt-oss-120b": {
+          "calls": 526,
+          "retries": {
+            "RateLimitError": 4
+          },
+          "wait_seconds": 60.0,
+          "failures": 0
+        }
+      },
+      "failed_calls": 0
+    },
+    {
+      "label": "M_s1",
+      "mlflow_run_id": "d756ed34e3cb41468fe676f935becca1",
+      "start_utc": "2026-12-22T02:16:21+00:00",
+      "end_utc": "2026-12-22T03:12:47+00:00",
+      "params": {
+        "arm": "M",
+        "seed": "1",
+        "generalisation": "True",
+        "compactness": "False",
+        "memory": "True",
+        "max_metric_calls": "500",
+        "reflection_max_tokens": "16384",
+        "reflection_minibatch_size": "10",
+        "template_sha256": "6df264facad0c961fd0835bde224875913413dabc59d8caecc1b4991e75a00e8"
+      },
+      "metrics": {
+        "total_metric_calls": 518.0,
+        "n_candidates": 4.0,
+        "n_proposals": 15.0,
+        "n_accepted": 3.0,
+        "n_rejected_sample": 12.0,
+        "n_proposal_failed": 0.0,
+        "reflection_calls": 15.0,
+        "reflection_truncated": 0.0,
+        "solver_calls": 550.0,
+        "solver_truncated": 1.0,
+        "solver_prompt_tokens": 3591488.0,
+        "solver_completion_tokens": 509072.0,
+        "reflection_prompt_tokens": 764006.0,
+        "reflection_completion_tokens": 40817.0,
+        "memory_calls": 15.0,
+        "gepa_minutes": 52.914678653950006
+      },
+      "model_calls": {
+        "databricks/databricks-gpt-oss-120b": {
+          "calls": 579,
+          "retries": {
+            "RateLimitError": 31
+          },
+          "wait_seconds": 465.0,
+          "failures": 0
+        }
+      },
+      "failed_calls": 0
+    },
+    {
+      "label": "G_s2",
+      "mlflow_run_id": "5acde23676fd483da00b1659619cf7e6",
+      "start_utc": "2026-12-22T03:57:04+00:00",
+      "end_utc": "2026-12-22T04:55:27+00:00",
+      "params": {
+        "arm": "G",
+        "seed": "2",
+        "generalisation": "True",
+        "compactness": "False",
+        "memory": "False",
+        "max_metric_calls": "500",
+        "reflection_max_tokens": "16384",
+        "reflection_minibatch_size": "10",
+        "template_sha256": "c2b0b7278abab88b9235b054a33915f83e43067839fdd178b0500ea8c2e89494"
+      },
+      "metrics": {
+        "total_metric_calls": 510.0,
+        "n_candidates": 5.0,
+        "n_proposals": 12.0,
+        "n_accepted": 4.0,
+        "n_rejected_sample": 8.0,
+        "n_proposal_failed": 0.0,
+        "reflection_calls": 12.0,
+        "reflection_truncated": 0.0,
+        "solver_calls": 550.0,
+        "solver_truncated": 0.0,
+        "solver_prompt_tokens": 3708073.0,
+        "solver_completion_tokens": 545951.0,
+        "reflection_prompt_tokens": 601796.0,
+        "reflection_completion_tokens": 42812.0,
+        "memory_calls": 0.0,
+        "gepa_minutes": 53.68748051219997
+      },
+      "model_calls": {
+        "databricks/databricks-gpt-oss-120b": {
+          "calls": 563,
+          "retries": {
+            "RateLimitError": 41
+          },
+          "wait_seconds": 615.0,
+          "failures": 0
+        }
+      },
+      "failed_calls": 0
+    },
+    {
+      "label": "M_s2",
+      "mlflow_run_id": "6cdebb18e7324dc8ba534fce8466b14b",
+      "start_utc": "2026-12-22T04:58:12+00:00",
+      "end_utc": "2026-12-22T06:03:14+00:00",
+      "params": {
+        "arm": "M",
+        "seed": "2",
+        "generalisation": "True",
+        "compactness": "False",
+        "memory": "True",
+        "max_metric_calls": "500",
+        "reflection_max_tokens": "16384",
+        "reflection_minibatch_size": "10",
+        "template_sha256": "6df264facad0c961fd0835bde224875913413dabc59d8caecc1b4991e75a00e8"
+      },
+      "metrics": {
+        "total_metric_calls": 512.0,
+        "n_candidates": 6.0,
+        "n_proposals": 10.0,
+        "n_accepted": 5.0,
+        "n_rejected_sample": 5.0,
+        "n_proposal_failed": 0.0,
+        "reflection_calls": 10.0,
+        "reflection_truncated": 0.0,
+        "solver_calls": 560.0,
+        "solver_truncated": 0.0,
+        "solver_prompt_tokens": 3552042.0,
+        "solver_completion_tokens": 580694.0,
+        "reflection_prompt_tokens": 504935.0,
+        "reflection_completion_tokens": 23019.0,
+        "memory_calls": 10.0,
+        "gepa_minutes": 57.93588754853336
+      },
+      "model_calls": {
+        "databricks/databricks-gpt-oss-120b": {
+          "calls": 555,
+          "retries": {
+            "RateLimitError": 23
+          },
+          "wait_seconds": 345.0,
+          "failures": 0
+        }
+      },
+      "failed_calls": 0
+    },
+    {
+      "label": "879461109048531-validation-A_s1+G_s1+L_s1+M_s1",
+      "mlflow_run_id": "5f8f9dc748c446dea3d2ec9d78e75c1d",
+      "start_utc": "2026-12-22T03:15:32+00:00",
+      "end_utc": "2026-12-22T03:54:25+00:00",
+      "params": {},
+      "metrics": {},
+      "model_calls": null,
+      "failed_calls": 0
+    },
+    {
+      "label": "879461109048531-validation-G_s2+M_s2",
+      "mlflow_run_id": "8d7822da205942cd985c53a276f83283",
+      "start_utc": "2026-12-22T06:05:55+00:00",
+      "end_utc": "2026-12-22T06:24:03+00:00",
+      "params": {},
+      "metrics": {},
+      "model_calls": null,
+      "failed_calls": 0
+    }
+  ],
+  "prompt_registry": "workspace.financial_agent_lab.mh_solver",
+  "notes": [
+    "train_correct: one run on all Train questions; for c0 and the Run 0 selected prompt from Run 0's Train table, for arm prompts from that arm's own Train table. The same prompt scores differently in different runs (e.g. each arm's c0 is the common starting prompt).",
+    "gepa_verified_correct: GEPA's own score on the verified Train questions, the basis of its selection.",
+    "val_*: one fresh run per prompt on all Validation questions in the campaign's evaluate tasks; Validation never fed optimisation, selection or memory.",
+    "registry_version: version in the original workspace's Prompt Registry (historical reference)."
+  ]
+}

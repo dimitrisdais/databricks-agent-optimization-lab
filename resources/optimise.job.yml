@@ -1,0 +1,27 @@
+resources:
+  jobs:
+    optimise:
+      name: optimise
+      description: GEPA on verified Train plus a per-candidate Train table (03_optimise.py), then the starting and selected prompts on Validation (04_evaluate.py).
+      max_concurrent_runs: 1
+      tasks:
+        - task_key: optimise
+          notebook_task:
+            notebook_path: ../notebooks/03_optimise.py
+          environment_key: default
+          max_retries: 0
+          disable_auto_optimization: true   # serverless otherwise retries a failed task automatically
+          timeout_seconds: 28800   # 8 h: 500 metric calls on the 120B endpoint, paced, plus the Train table
+        - task_key: evaluate
+          depends_on:
+            - task_key: optimise
+          notebook_task:
+            notebook_path: ../notebooks/04_evaluate.py
+          environment_key: default
+          max_retries: 0
+          disable_auto_optimization: true   # serverless otherwise retries a failed task automatically
+          timeout_seconds: 10800
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "4"

@@ -1,0 +1,86 @@
+# Project settings shared by all notebooks and jobs, loaded with load_config (src/lab/config.py).
+# Personal overrides go in config/lab.local.yml (gitignored; start from config/lab.local.example.yml),
+# deep-merged over this file.
+# No secrets: authentication comes from your Databricks CLI profile / workspace identity.
+# Per-run switches (e.g. RUN_GEPA) live in each notebook's run-settings cell; shared settings live here.
+
+# Unity Catalog location for project tables
+catalog: workspace
+schema: financial_agent_lab
+preflight_schema: financial_agent_lab_preflight   # throwaway test tables/prompts from 00_preflight
+
+# Hosted foundation model endpoints (checked by notebooks/00_preflight.py)
+solver_endpoint: databricks-gpt-oss-120b      # 20B dropped after the first optimization attempts (weaker, hit output-token limits)
+reflection_endpoint: databricks-gpt-oss-120b
+# LiteLLM retries for the Phase 0 notebooks. Notebooks 03-08 set LiteLLM retries to 0 and use src/lab/lm.py instead.
+lm_num_retries: 3
+
+# MLflow experiment, created inside the deployed project folder
+experiment_name: financial-agent-lab
+
+# Synthetic smoke-test dataset (path relative to repo root); ingested into Delta by the notebooks
+smoke_dataset_csv: data/financial_smoke_dataset.csv
+smoke_dataset_version: synthetic-v1
+
+# MultiHiertt Reviewed Subset (public Hugging Face dataset), pinned to one revision.
+# scripts/download_dataset.py fetches it into data/raw/<version>/ (gitignored) and checks the hashes;
+# the files are then uploaded to the Unity Catalog Volume below and ingested by notebooks/02_ingest_dataset.py.
+dataset:
+  hf_repo: dimitrisdais/multihiertt-reviewed-subset
+  hf_revision: 02372508927efa95d15e8dd21f60f4d86563b468
+  version: reviewed-v1
+  files:                      # original split -> SHA-256 of the JSONL file
+    train: a9aebde9a005e59275a47252ec93e782ccae07f9a4daf4f1c2ca4dd6b0294423
+    validation: ab047c023cf5e7a1bd0fb0fbe664de4e6ee6fcd565884329c2b1905bec4f5a15
+  volume: raw                 # managed Volume in catalog.schema; files live in /Volumes/<catalog>/<schema>/raw/<version>/
+
+# Experimental design (same as the harness lab): optimise on the original Train split, then evaluate
+# generalisation on the original Validation split. Validation never influences optimisation or selection.
+evaluation:
+  # Review statuses scored in the headline metric and used by GEPA (trainset = candidate-evaluation set).
+  primary_statuses: [verified]
+  # Statuses evaluated and reported separately, never used by GEPA. Scored with the harness reviewed-reference
+  # policy where a reference exists (mechanical_only -> published answer; open -> alternatives only).
+  secondary_statuses: [open, mechanical_only]
+  scoring_policy: scoring-v1
+
+# Initial run: default GEPA (notebooks/03_optimise.py)
+optimisation:
+  max_metric_calls: 500       # GEPA budget (solver evaluations); one full pass over the 52 verified Train = 52
+  reflection_minibatch_size: 10   # Train questions per GEPA step (DSPy default 3); ~50k-token reflection prompts
+  num_threads: 1              # sequential: Free Edition per-second limits
+  seed: 0
+  solver_max_tokens: 8192     # gpt-oss counts hidden reasoning as output tokens
+  reflection_max_tokens: 8192
+  # Model calls (src/lab/lm.py). Transient errors (429, 5xx, timeouts) are retried after rate_limit_wait_s,
+  # then doubling, capped at 120 s. A call that still fails makes the GEPA run invalid.
+  rate_limit_retries: 8
+  rate_limit_wait_s: 15
+  min_call_interval_s: 3      # minimum gap between call starts to the same endpoint (solver and reflection share it)
+
+# Campaign: GEPA continuations from Run 0 (notebooks 05-08, resources/campaign.job.yml; docs/WORKFLOW.md).
+# All arms continue from candidate 3 of Run 0 with the optimisation settings above, except the reflection cap.
+campaign:
+  # Starting point = "Run 0", a finished `optimise` job (notebook 03) in this project's MLflow experiment.
+  # Empty = found automatically (src/lab/campaign.py resolve_start): latest full-size valid GEPA run, its Train
+  # table, GEPA's selected candidate and that prompt's SHA-256. To pin a specific run, set the values in
+  # config/lab.local.yml (gitignored). The published campaign started from candidate 3 of Run 0
+  # (sha256 4a7cdc5fbe4feb508afc3a870e562d5fae5e66a6c976f83cc9dbc477c63af018; see results/).
+  start_run_id:
+  start_train_table_run_id:
+  start_candidate:
+  start_sha256:
+  prompt_name: mh_solver         # Prompt Registry: <catalog>.<schema>.<prompt_name>; one version per distinct prompt
+  reflection_max_tokens: 16384   # Run 0 used 8192; 3 of 12 reflection outputs were cut off
+  min_proposal_chars: 200        # shorter or cut-off reflection outputs are rejected as proposal failures
+  memory_max_records: 10         # research-memory records shown per reflection
+  memory_summary_batch: 6        # Run 0 proposals summarised per call in the prepare task
+  train_other: true              # run every candidate on the 8 open/mechanical-only Train questions
+  arms:                          # prompts/ files; see prompts/README.md
+    A: {generalisation: false, compactness: false, memory: false}
+    G: {generalisation: true, compactness: false, memory: false}
+    L: {generalisation: true, compactness: true, memory: false}
+    M: {generalisation: true, compactness: false, memory: true}
+
+# Phase 0 smoke test GEPA budget (metric calls, not a hard endpoint-call cap)
+gepa_metric_budget: 20

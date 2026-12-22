@@ -1,0 +1,122 @@
+# Campaign: six GEPA runs continuing from the initial run, then Validation and registration (docs/WORKFLOW.md).
+# Chained tasks; run_if ALL_DONE keeps the chain going when an arm fails (a failed arm is tagged valid=false in
+# MLflow and skipped by the evaluate tasks). Core arms and their Validation evaluation run before the seed-2 pair.
+# Test runs: deploy with -t test (small limits) and select tasks with --only.
+resources:
+  jobs:
+    campaign:
+      name: campaign
+      description: Six GEPA runs continuing from the initial GEPA prompt (default GEPA, generalization guidance, generalization + length guidance, generalization + memory; seeds 1 and 2), Validation of the selected prompts and prompt registration.
+      max_concurrent_runs: 1
+      tasks:
+        - task_key: prepare
+          notebook_task:
+            notebook_path: ../notebooks/05_campaign_prepare.py
+            base_parameters: {campaign_id: "{{job.run_id}}"}
+          environment_key: default
+          max_retries: 0
+          disable_auto_optimization: true
+          timeout_seconds: 3600
+
+        - task_key: A_s1
+          depends_on: [{task_key: prepare}]
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ../notebooks/06_campaign_arm.py
+            base_parameters: {campaign_id: "{{job.run_id}}", arm: A, seed: "1", limit: "${var.campaign_limit}", max_metric_calls: "${var.campaign_budget}"}
+          environment_key: default
+          max_retries: 0
+          disable_auto_optimization: true
+          timeout_seconds: 10800
+
+        - task_key: G_s1
+          depends_on: [{task_key: A_s1}]
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ../notebooks/06_campaign_arm.py
+            base_parameters: {campaign_id: "{{job.run_id}}", arm: G, seed: "1", limit: "${var.campaign_limit}", max_metric_calls: "${var.campaign_budget}"}
+          environment_key: default
+          max_retries: 0
+          disable_auto_optimization: true
+          timeout_seconds: 10800
+
+        - task_key: L_s1
+          depends_on: [{task_key: G_s1}]
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ../notebooks/06_campaign_arm.py
+            base_parameters: {campaign_id: "{{job.run_id}}", arm: L, seed: "1", limit: "${var.campaign_limit}", max_metric_calls: "${var.campaign_budget}"}
+          environment_key: default
+          max_retries: 0
+          disable_auto_optimization: true
+          timeout_seconds: 10800
+
+        - task_key: M_s1
+          depends_on: [{task_key: L_s1}]
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ../notebooks/06_campaign_arm.py
+            base_parameters: {campaign_id: "{{job.run_id}}", arm: M, seed: "1", limit: "${var.campaign_limit}", max_metric_calls: "${var.campaign_budget}"}
+          environment_key: default
+          max_retries: 0
+          disable_auto_optimization: true
+          timeout_seconds: 10800
+
+        - task_key: evaluate_core
+          depends_on: [{task_key: M_s1}]
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ../notebooks/07_campaign_evaluate.py
+            base_parameters: {campaign_id: "{{job.run_id}}", arms: "A_s1,G_s1,L_s1,M_s1", include_base: "true", eval_limit: "${var.campaign_eval_limit}"}
+          environment_key: default
+          max_retries: 0
+          disable_auto_optimization: true
+          timeout_seconds: 10800
+
+        - task_key: G_s2
+          depends_on: [{task_key: evaluate_core}]
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ../notebooks/06_campaign_arm.py
+            base_parameters: {campaign_id: "{{job.run_id}}", arm: G, seed: "2", limit: "${var.campaign_limit}", max_metric_calls: "${var.campaign_budget}"}
+          environment_key: default
+          max_retries: 0
+          disable_auto_optimization: true
+          timeout_seconds: 10800
+
+        - task_key: M_s2
+          depends_on: [{task_key: G_s2}]
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ../notebooks/06_campaign_arm.py
+            base_parameters: {campaign_id: "{{job.run_id}}", arm: M, seed: "2", limit: "${var.campaign_limit}", max_metric_calls: "${var.campaign_budget}"}
+          environment_key: default
+          max_retries: 0
+          disable_auto_optimization: true
+          timeout_seconds: 10800
+
+        - task_key: evaluate_extra
+          depends_on: [{task_key: M_s2}]
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ../notebooks/07_campaign_evaluate.py
+            base_parameters: {campaign_id: "{{job.run_id}}", arms: "G_s2,M_s2", include_base: "false", eval_limit: "${var.campaign_eval_limit}"}
+          environment_key: default
+          max_retries: 0
+          disable_auto_optimization: true
+          timeout_seconds: 7200
+
+        - task_key: register
+          depends_on: [{task_key: evaluate_extra}]
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ../notebooks/08_register_prompts.py
+            base_parameters: {campaign_id: "{{job.run_id}}", include_run0: "true", prompt_name: "${var.prompt_name}"}
+          environment_key: default
+          max_retries: 0
+          disable_auto_optimization: true
+          timeout_seconds: 3600
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "4"

@@ -1,0 +1,20 @@
+# Phase 0 smoke test as a one-task serverless job.
+# Deploy:  databricks bundle deploy -t dev
+# Run:     databricks bundle run -t dev phase0_smoke
+# The notebook reads config/lab.yml and its own run-settings cell; no job parameters.
+resources:
+  jobs:
+    phase0_smoke:
+      name: phase0_smoke
+      max_concurrent_runs: 1
+      tasks:
+        - task_key: smoke
+          notebook_task:
+            notebook_path: ../notebooks/01_phase0_smoke.py
+          environment_key: default
+          max_retries: 0
+          timeout_seconds: 1800
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "4"   # serverless environment with Python 3.12 (matches interactive runs)

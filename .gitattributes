@@ -1,0 +1,7 @@
+# Normalise text files to LF in the repository.
+* text=auto eol=lf
+
+# Published prompt texts are byte-exact (their SHA-256 is listed in results/); never convert line endings.
+results/**/prompts/*.txt -text
+
+*.png binary

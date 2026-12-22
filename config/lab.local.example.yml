@@ -1,0 +1,20 @@
+# Template for personal overrides of config/lab.yml.
+#   cp config/lab.local.example.yml config/lab.local.yml
+# config/lab.local.yml is gitignored, synced to your workspace (databricks.yml sync.include) and deep-merged over
+# config/lab.yml by load_config (src/lab/config.py). Set only what differs; delete or leave the rest commented.
+
+# Unity Catalog location (Free Edition: the `workspace` catalog exists by default)
+# catalog: workspace
+# schema: financial_agent_lab
+
+# Hosted model endpoints available in your workspace (Serving page)
+# solver_endpoint: databricks-gpt-oss-120b
+# reflection_endpoint: databricks-gpt-oss-120b
+
+# Campaign start (Run 0). Empty = the latest full-size valid GEPA run of the `optimise` job in this project's
+# MLflow experiment. Pin a run to make later campaigns start from the same prompt:
+# campaign:
+#   start_run_id: <MLflow run id of the "<batch>-gepa" run>
+#   start_train_table_run_id: <MLflow run id of the matching "<batch>-train-table" run>
+#   start_candidate: <GEPA candidate index, e.g. best_idx in gepa_candidates.json>
+#   start_sha256: <SHA-256 of that candidate's instructions; checked before every arm>

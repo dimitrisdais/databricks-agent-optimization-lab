@@ -1,0 +1,25 @@
+# Python and local tooling
+__pycache__/
+*.pyc
+.venv/
+*.egg-info
+build/
+dist/
+.pytest_cache/
+
+# Databricks bundle state
+.databricks/
+
+# Personal configuration (overrides config/lab.yml; see docs/SETUP.md)
+config/lab.local.yml
+
+# Claude Code / assistant local settings
+.claude/settings.local.json
+
+# Local working notes and temporary notebooks (not published)
+docs/lessons/
+tmp/
+scratch/
+
+# Downloaded dataset files (scripts/download_dataset.py; uploaded to a Unity Catalog Volume)
+data/raw/
